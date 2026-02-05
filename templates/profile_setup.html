@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="auth-container" style="max-width: 600px;">
+    <h2>Complete Your Profile</h2>
+    <form class="auth-form" method="POST">
+        <label style="display: block; text-align: left; margin-bottom: 5px;">LinkedIn Profile URL</label>
+        <input type="url" name="linkedin" placeholder="https://linkedin.com/in/..." value="{{ user.profile.linkedin_url if user.profile else '' }}">
+
+        <label style="display: block; text-align: left; margin-bottom: 5px;">Languages Spoken</label>
+        <input type="text" name="languages" placeholder="English, Spanish, Python..." value="{{ user.profile.languages if user.profile else '' }}" required>
+
+        <label style="display: block; text-align: left; margin-bottom: 5px;">Profession / Job Role Looking For</label>
+        <select name="profession" style="width: 100%; padding: 12px; margin-bottom: 15px; background-color: #333; border: 1px solid #444; color: #fff; border-radius: 4px;">
+            <option value="Software Engineer">Software Engineer</option>
+            <option value="Data Scientist">Data Scientist</option>
+            <option value="Product Manager">Product Manager</option>
+            <option value="Designer">Designer</option>
+            <option value="Marketing Specialist">Marketing Specialist</option>
+        </select>
+
+        <label style="display: block; text-align: left; margin-bottom: 5px;">Type of Company</label>
+        <select name="company_type" style="width: 100%; padding: 12px; margin-bottom: 15px; background-color: #333; border: 1px solid #444; color: #fff; border-radius: 4px;">
+            <option value="Startup">Startup</option>
+            <option value="MNC">MNC</option>
+            <option value="Remote">Remote</option>
+            <option value="Agency">Agency</option>
+        </select>
+
+        <button type="submit" class="btn-primary">Save Profile</button>
+    </form>
+</div>
+{% endblock %}

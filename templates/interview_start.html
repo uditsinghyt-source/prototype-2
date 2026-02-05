@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="auth-container" style="max-width: 600px; text-align: center;">
+    <h2>Ready for your Interview?</h2>
+    <p>You are about to start a mock interview for the role of <strong>{{ user.profile.profession }}</strong>.</p>
+    <p>We will ask you 10 questions.</p>
+    <p><strong>Note:</strong> We use AI to monitor your session. Please ensure:</p>
+    <ul style="text-align: left; margin: 20px auto; display: inline-block;">
+        <li>You are alone in the room.</li>
+        <li>You are looking at the screen.</li>
+        <li>No electronic devices are visible.</li>
+    </ul>
+
+    <div style="margin-top: 30px;">
+        <p>Are you ready for the score?</p>
+        <a href="{{ url_for('start_interview') }}" class="btn-primary" style="text-decoration: none; display: inline-block; width: 200px;">Start Interview</a>
+    </div>
+</div>
+{% endblock %}

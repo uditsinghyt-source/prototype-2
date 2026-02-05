@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div style="max-width: 800px; margin: 0 auto;">
+    <h2>Welcome, {{ user.username }}!</h2>
+
+    <div class="card">
+        <h3><i class="fas fa-upload"></i> Upload Your CV</h3>
+        <p>The first step to finding your dream job.</p>
+        <form action="{{ url_for('upload_cv') }}" method="POST" enctype="multipart/form-data">
+            <input type="file" name="cv" accept=".pdf,.doc,.docx" required style="margin-bottom: 10px;">
+            <button type="submit" class="btn-primary" style="width: auto;">Upload</button>
+        </form>
+    </div>
+
+    <div class="card">
+        <h3><i class="fas fa-search"></i> Search</h3>
+        <input type="text" class="search-bar" placeholder="Search jobs, profiles, professions...">
+        <div style="display: flex; gap: 10px;">
+            <button class="btn-primary">Search Jobs</button>
+            <button class="btn-primary" style="background-color: #333; border: 1px solid #bb86fc; color: #bb86fc;">Find Profiles</button>
+        </div>
+    </div>
+
+    <div class="card">
+        <h3>Recommended for You</h3>
+        <p>Complete your profile to get better recommendations.</p>
+        {% if not user.profile %}
+            <a href="{{ url_for('profile_setup') }}" class="btn-primary" style="display: inline-block; text-align: center; text-decoration: none;">Complete Profile</a>
+        {% else %}
+            <p>You are looking for: <strong>{{ user.profile.profession }}</strong></p>
+            <a href="{{ url_for('start_interview_setup') }}" class="btn-primary" style="display: inline-block; text-align: center; text-decoration: none;">Start Mock Interview</a>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

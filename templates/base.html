@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HireSense - Intelligent Interview Platform</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <nav class="navbar">
+        <a href="{{ url_for('index') }}" class="brand">
+            <i class="fas fa-brain" style="margin-right: 10px;"></i> HireSense
+        </a>
+        <div class="nav-right">
+            {% if current_user.is_authenticated %}
+                <i class="fas fa-bell notification-icon"></i>
+                <img src="https://via.placeholder.com/40" alt="Profile" class="profile-pic" onclick="window.location.href='{{ url_for('profile_setup') }}'">
+                <a href="{{ url_for('logout') }}" style="color: #bb86fc; text-decoration: none; margin-left: 10px;">Logout</a>
+            {% else %}
+                <a href="{{ url_for('login') }}" style="color: #bb86fc; text-decoration: none;">Login</a>
+                <a href="{{ url_for('signup') }}" style="color: #bb86fc; text-decoration: none; margin-left: 10px;">Sign Up</a>
+            {% endif %}
+        </div>
+    </nav>
+
+    <div class="main-container">
+        {% if current_user.is_authenticated %}
+        <div class="sidebar">
+            <a href="{{ url_for('dashboard') }}"><i class="fas fa-home"></i> Dashboard</a>
+            <a href="#"><i class="fas fa-search"></i> Search Jobs</a>
+            <a href="#"><i class="fas fa-briefcase"></i> Job Requirements</a>
+            <a href="#"><i class="fas fa-crown"></i> Subscription</a>
+            <a href="{{ url_for('profile_setup') }}"><i class="fas fa-user-cog"></i> Settings</a>
+        </div>
+        {% endif %}
+
+        <div class="content">
+            {% with messages = get_flashed_messages() %}
+                {% if messages %}
+                    <div class="messages">
+                        {% for message in messages %}
+                            <div style="background-color: #333; padding: 10px; margin-bottom: 10px; border-left: 4px solid #bb86fc;">{{ message }}</div>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+            {% endwith %}
+
+            {% block content %}{% endblock %}
+        </div>
+    </div>
+
+    {% block scripts %}{% endblock %}
+</body>
+</html>

@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="interview-container" style="display: flex; gap: 20px;">
+    <!-- Question Area -->
+    <div style="flex: 2; background-color: #1f1f1f; padding: 20px; border-radius: 8px;">
+        <h3 id="question-header">Question <span id="q-num">1</span>/10</h3>
+        <p id="question-text" style="font-size: 1.2rem; margin: 20px 0;">Loading...</p>
+
+        <div id="answer-area">
+            <p style="color: #888;">Your Answer (Speech to Text):</p>
+            <div id="transcript" style="min-height: 100px; border: 1px solid #444; padding: 10px; background-color: #333; border-radius: 4px; margin-bottom: 20px;"></div>
+
+            <button id="start-btn" class="btn-primary" style="width: auto; background-color: #03dac6;">Start Speaking</button>
+            <button id="stop-btn" class="btn-primary" style="width: auto; background-color: #cf6679; display: none;">Stop & Submit</button>
+            <button id="next-btn" class="btn-primary" style="width: auto; display: none;">Next Question</button>
+        </div>
+    </div>
+
+    <!-- Camera / Proctoring Area -->
+    <div style="flex: 1; background-color: #1f1f1f; padding: 20px; border-radius: 8px; text-align: center;">
+        <h4>AI Monitor</h4>
+        <div style="position: relative; width: 100%; padding-top: 75%; background-color: #000; border-radius: 8px; overflow: hidden;">
+            <video id="webcam" autoplay playsinline muted style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover;"></video>
+        </div>
+        <div id="status-indicator" style="margin-top: 10px; color: #03dac6;">
+            <i class="fas fa-check-circle"></i> Monitoring Active
+        </div>
+        <div id="warnings" style="color: #cf6679; margin-top: 10px; font-size: 0.9em;"></div>
+    </div>
+</div>
+
+<!-- Hidden data -->
+<script>
+    const SESSION_ID = {{ session.id }};
+    const QUESTIONS = [
+        {% for q in session.questions %}
+            { id: {{ q.id }}, text: "{{ q.text | replace('"', '\\"') }}", order: {{ q.order }} },
+        {% endfor %}
+    ];
+</script>
+<script src="{{ url_for('static', filename='js/interview.js') }}"></script>
+{% endblock %}

@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div style="max-width: 800px; margin: 0 auto; text-align: center;">
+    <h2>Interview Results</h2>
+
+    <div class="card">
+        <h3>Overall Score: <span style="color: #bb86fc;">{{ "%.1f"|format(total_score) }}</span> / 10</h3>
+        <p>Job Role: {{ session.job_role }}</p>
+    </div>
+
+    <h3>Detailed Breakdown</h3>
+
+    {% for q in session.questions %}
+    <div class="card" style="text-align: left;">
+        <h4>Question {{ q.order }}: {{ q.text }}</h4>
+        <p><strong>Your Answer:</strong> {{ q.answer.transcribed_text if q.answer else "No answer provided" }}</p>
+        <p><strong>Score:</strong> {{ q.answer.score if q.answer else 0 }} / 10</p>
+        <p><strong>Feedback:</strong> {{ q.answer.feedback if q.answer else "N/A" }}</p>
+    </div>
+    {% endfor %}
+
+    <a href="{{ url_for('dashboard') }}" class="btn-primary" style="text-decoration: none; display: inline-block; width: 200px;">Back to Dashboard</a>
+</div>
+{% endblock %}

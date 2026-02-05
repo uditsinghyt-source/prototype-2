@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+*.db
+instance/
+server.log
+server_pid.txt
+verification/
+static/uploads/
