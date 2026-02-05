@@ -1,20 +1,57 @@
 {% extends "base.html" %}
 
 {% block content %}
-<div style="max-width: 800px; margin: 0 auto;">
-    <h2>Welcome, {{ user.username }}!</h2>
+<div style="max-width: 900px; margin: 0 auto;">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+        <h2>Welcome, {{ user.username }}!</h2>
+        <a href="{{ url_for('main.profile_setup') }}" class="btn-primary" style="width: auto; padding: 10px 20px; font-size: 0.9em;">Edit Profile</a>
+    </div>
 
-    <div class="card">
-        <h3><i class="fas fa-upload"></i> Upload Your CV</h3>
-        <p>The first step to finding your dream job.</p>
-        <form action="{{ url_for('main.upload_cv') }}" method="POST" enctype="multipart/form-data">
-            <input type="file" name="cv" accept=".pdf,.doc,.docx" required style="margin-bottom: 10px;">
-            <button type="submit" class="btn-primary" style="width: auto;">Upload</button>
+    <!-- Resume Section -->
+    <div class="card" style="margin-bottom: 30px;">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
+            <h3 style="margin: 0;"><i class="fas fa-file-alt"></i> My Resumes</h3>
+        </div>
+
+        <!-- Upload Form -->
+        <form action="{{ url_for('main.upload_cv') }}" method="POST" enctype="multipart/form-data" style="margin-bottom: 20px; padding: 15px; border: 1px dashed #444; border-radius: 8px;">
+            <p style="margin-top: 0;">Upload a new CV (PDF/DOCX)</p>
+            <div style="display: flex; gap: 10px;">
+                <input type="file" name="cv" accept=".pdf,.doc,.docx" required style="flex-grow: 1;">
+                <button type="submit" class="btn-primary" style="width: auto; margin: 0;">Upload & Parse</button>
+            </div>
         </form>
+
+        <!-- List of Resumes -->
+        {% if resumes %}
+        <div class="resume-list">
+            {% for resume in resumes %}
+            <div style="display: flex; justify-content: space-between; align-items: center; padding: 15px; background-color: #2a2a2a; border-radius: 6px; margin-bottom: 10px; border: 1px solid {% if resume.is_primary %}#bb86fc{% else %}#444{% endif %};">
+                <div>
+                    <strong style="display: block; font-size: 1.1em;">
+                        {{ resume.filename.split('_', 2)[-1] }}
+                        {% if resume.is_primary %}
+                        <span style="background-color: #bb86fc; color: #000; font-size: 0.7em; padding: 2px 6px; border-radius: 4px; margin-left: 10px;">PRIMARY</span>
+                        {% endif %}
+                    </strong>
+                    <span style="color: #aaa; font-size: 0.9em;">Uploaded: {{ resume.upload_date.strftime('%Y-%m-%d %H:%M') }}</span>
+                </div>
+                <div style="display: flex; gap: 10px;">
+                    {% if not resume.is_primary %}
+                    <a href="{{ url_for('main.set_primary_resume', resume_id=resume.id) }}" style="color: #bb86fc; text-decoration: none; font-size: 0.9em;">Set Primary</a>
+                    {% endif %}
+                    <a href="{{ url_for('main.delete_resume', resume_id=resume.id) }}" style="color: #cf6679; text-decoration: none; font-size: 0.9em;" onclick="return confirm('Are you sure?')">Delete</a>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <p style="color: #aaa; font-style: italic;">No resumes uploaded yet.</p>
+        {% endif %}
     </div>
 
     <div class="card">
-        <h3><i class="fas fa-search"></i> Search</h3>
+        <h3><i class="fas fa-search"></i> Job Search</h3>
         <input type="text" class="search-bar" placeholder="Search jobs, profiles, professions...">
         <div style="display: flex; gap: 10px;">
             <button class="btn-primary">Search Jobs</button>
@@ -24,7 +61,7 @@
 
     <div class="card">
         <h3>Recommended for You</h3>
-        <p>Complete your profile to get better recommendations.</p>
+        <p>Based on your profile and primary resume.</p>
         {% if not user.profile %}
             <a href="{{ url_for('main.profile_setup') }}" class="btn-primary" style="display: inline-block; text-align: center; text-decoration: none;">Complete Profile</a>
         {% else %}

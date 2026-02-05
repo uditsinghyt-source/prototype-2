@@ -13,6 +13,7 @@ class User(UserMixin, db.Model):
     password_hash = db.Column(db.String(128))
 
     profile = db.relationship('Profile', backref='user', uselist=False)
+    resumes = db.relationship('Resume', backref='user', lazy='dynamic')
     interviews = db.relationship('InterviewSession', backref='user', lazy='dynamic')
 
     def __repr__(self):
@@ -25,10 +26,23 @@ class Profile(db.Model):
     languages = db.Column(db.String(256))
     profession = db.Column(db.String(128))
     company_type = db.Column(db.String(128))
-    cv_filename = db.Column(db.String(256))
+
+    programming_languages = db.Column(db.Text)
+    spoken_languages = db.Column(db.Text)
 
     def __repr__(self):
         return f'<Profile {self.user_id}>'
+
+class Resume(db.Model):
+    id = db.Column(db.Integer, primary_key=True)
+    user_id = db.Column(db.Integer, db.ForeignKey('user.id'))
+    filename = db.Column(db.String(256))
+    upload_date = db.Column(db.DateTime, default=datetime.utcnow)
+    is_primary = db.Column(db.Boolean, default=False)
+    parsed_content = db.Column(db.Text)
+
+    def __repr__(self):
+        return f'<Resume {self.filename}>'
 
 class InterviewSession(db.Model):
     id = db.Column(db.Integer, primary_key=True)

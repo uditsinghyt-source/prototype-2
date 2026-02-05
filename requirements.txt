@@ -1,0 +1,12 @@
+Flask
+Flask-SQLAlchemy
+Flask-Login
+Flask-WTF
+email-validator
+google-generativeai
+opencv-python-headless
+mediapipe
+python-dotenv
+pypdf
+python-docx
+werkzeug

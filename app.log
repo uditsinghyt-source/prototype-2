@@ -1,0 +1,99 @@
+/app/app/services/gemini_service.py:1: FutureWarning:
+
+All support for the `google.generativeai` package has ended. It will no longer be receiving
+updates or bug fixes. Please switch to the `google.genai` package as soon as possible.
+See README for more details:
+
+https://github.com/google-gemini/deprecated-generative-ai-python/blob/main/README.md
+
+  import google.generativeai as genai
+MediaPipe initialization failed: module 'mediapipe' has no attribute 'solutions'
+ * Serving Flask app 'app'
+ * Debug mode: on
+[31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5000
+[33mPress CTRL+C to quit[0m
+ * Restarting with stat
+/app/app/services/gemini_service.py:1: FutureWarning:
+
+All support for the `google.generativeai` package has ended. It will no longer be receiving
+updates or bug fixes. Please switch to the `google.genai` package as soon as possible.
+See README for more details:
+
+https://github.com/google-gemini/deprecated-generative-ai-python/blob/main/README.md
+
+  import google.generativeai as genai
+ * Debugger is active!
+ * Debugger PIN: 410-907-091
+127.0.0.1 - - [05/Feb/2026 04:59:35] "GET /signup HTTP/1.1" 200 -
+127.0.0.1 - - [05/Feb/2026 04:59:35] "GET /static/css/style.css HTTP/1.1" 200 -
+127.0.0.1 - - [05/Feb/2026 04:59:36] "[32mPOST /signup HTTP/1.1[0m" 302 -
+127.0.0.1 - - [05/Feb/2026 04:59:37] "GET /login HTTP/1.1" 200 -
+127.0.0.1 - - [05/Feb/2026 04:59:37] "GET /login HTTP/1.1" 200 -
+127.0.0.1 - - [05/Feb/2026 04:59:37] "[36mGET /static/css/style.css HTTP/1.1[0m" 304 -
+127.0.0.1 - - [05/Feb/2026 04:59:37] "[36mGET /static/css/style.css HTTP/1.1[0m" 304 -
+127.0.0.1 - - [05/Feb/2026 04:59:37] "[32mPOST /login HTTP/1.1[0m" 302 -
+127.0.0.1 - - [05/Feb/2026 04:59:37] "GET /dashboard HTTP/1.1" 200 -
+127.0.0.1 - - [05/Feb/2026 04:59:37] "[36mGET /static/css/style.css HTTP/1.1[0m" 304 -
+127.0.0.1 - - [05/Feb/2026 04:59:37] "GET /profile_setup HTTP/1.1" 200 -
+127.0.0.1 - - [05/Feb/2026 04:59:37] "[36mGET /static/css/style.css HTTP/1.1[0m" 304 -
+127.0.0.1 - - [05/Feb/2026 04:59:37] "[32mPOST /profile_setup HTTP/1.1[0m" 302 -
+127.0.0.1 - - [05/Feb/2026 04:59:37] "GET /dashboard HTTP/1.1" 200 -
+127.0.0.1 - - [05/Feb/2026 04:59:37] "[36mGET /static/css/style.css HTTP/1.1[0m" 304 -
+127.0.0.1 - - [05/Feb/2026 04:59:37] "GET /dashboard HTTP/1.1" 200 -
+127.0.0.1 - - [05/Feb/2026 04:59:37] "[36mGET /static/css/style.css HTTP/1.1[0m" 304 -
+EOF marker not found
+127.0.0.1 - - [05/Feb/2026 04:59:38] "[32mPOST /upload_cv HTTP/1.1[0m" 302 -
+127.0.0.1 - - [05/Feb/2026 04:59:38] "GET /dashboard HTTP/1.1" 200 -
+127.0.0.1 - - [05/Feb/2026 04:59:38] "[36mGET /static/css/style.css HTTP/1.1[0m" 304 -
+ * Detected change in '/app/verification/verify_cv_profile.py', reloading
+MediaPipe initialization failed: module 'mediapipe' has no attribute 'solutions'
+Error extracting text from /app/app/static/uploads/1_20260205045938_dummy.pdf: Stream has ended unexpectedly
+ * Restarting with stat
+/app/app/services/gemini_service.py:1: FutureWarning:
+
+All support for the `google.generativeai` package has ended. It will no longer be receiving
+updates or bug fixes. Please switch to the `google.genai` package as soon as possible.
+See README for more details:
+
+https://github.com/google-gemini/deprecated-generative-ai-python/blob/main/README.md
+
+  import google.generativeai as genai
+ * Debugger is active!
+ * Debugger PIN: 410-907-091
+127.0.0.1 - - [05/Feb/2026 04:59:55] "GET /signup HTTP/1.1" 200 -
+127.0.0.1 - - [05/Feb/2026 04:59:55] "GET /static/css/style.css HTTP/1.1" 200 -
+127.0.0.1 - - [05/Feb/2026 04:59:55] "[32mPOST /signup HTTP/1.1[0m" 302 -
+127.0.0.1 - - [05/Feb/2026 04:59:55] "GET /login HTTP/1.1" 200 -
+127.0.0.1 - - [05/Feb/2026 04:59:55] "[36mGET /static/css/style.css HTTP/1.1[0m" 304 -
+127.0.0.1 - - [05/Feb/2026 04:59:55] "GET /login HTTP/1.1" 200 -
+127.0.0.1 - - [05/Feb/2026 04:59:55] "[36mGET /static/css/style.css HTTP/1.1[0m" 304 -
+127.0.0.1 - - [05/Feb/2026 04:59:56] "[32mPOST /login HTTP/1.1[0m" 302 -
+127.0.0.1 - - [05/Feb/2026 04:59:56] "GET /dashboard HTTP/1.1" 200 -
+127.0.0.1 - - [05/Feb/2026 04:59:56] "[36mGET /static/css/style.css HTTP/1.1[0m" 304 -
+127.0.0.1 - - [05/Feb/2026 04:59:56] "GET /profile_setup HTTP/1.1" 200 -
+127.0.0.1 - - [05/Feb/2026 04:59:56] "[36mGET /static/css/style.css HTTP/1.1[0m" 304 -
+127.0.0.1 - - [05/Feb/2026 04:59:56] "[32mPOST /profile_setup HTTP/1.1[0m" 302 -
+127.0.0.1 - - [05/Feb/2026 04:59:56] "GET /dashboard HTTP/1.1" 200 -
+127.0.0.1 - - [05/Feb/2026 04:59:56] "[36mGET /static/css/style.css HTTP/1.1[0m" 304 -
+127.0.0.1 - - [05/Feb/2026 04:59:56] "GET /dashboard HTTP/1.1" 200 -
+127.0.0.1 - - [05/Feb/2026 04:59:56] "[36mGET /static/css/style.css HTTP/1.1[0m" 304 -
+EOF marker not found
+127.0.0.1 - - [05/Feb/2026 04:59:56] "[32mPOST /upload_cv HTTP/1.1[0m" 302 -
+127.0.0.1 - - [05/Feb/2026 04:59:56] "GET /dashboard HTTP/1.1" 200 -
+127.0.0.1 - - [05/Feb/2026 04:59:56] "[36mGET /static/css/style.css HTTP/1.1[0m" 304 -
+ * Detected change in '/app/app/main/routes.py', reloading
+MediaPipe initialization failed: module 'mediapipe' has no attribute 'solutions'
+Error extracting text from /app/app/static/uploads/2_20260205045956_dummy.pdf: Stream has ended unexpectedly
+ * Restarting with stat
+/app/app/services/gemini_service.py:1: FutureWarning:
+
+All support for the `google.generativeai` package has ended. It will no longer be receiving
+updates or bug fixes. Please switch to the `google.genai` package as soon as possible.
+See README for more details:
+
+https://github.com/google-gemini/deprecated-generative-ai-python/blob/main/README.md
+
+  import google.generativeai as genai
+ * Debugger is active!
+ * Debugger PIN: 410-907-091
