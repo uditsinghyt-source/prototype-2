@@ -13,6 +13,7 @@ class User(UserMixin, db.Model):
     password_hash = db.Column(db.String(128))
 
     profile = db.relationship('Profile', backref='user', uselist=False)
+    resume_data = db.relationship('ResumeData', backref='user', uselist=False)
     interviews = db.relationship('InterviewSession', backref='user', lazy='dynamic')
 
     def __repr__(self):
@@ -55,3 +56,13 @@ class Answer(db.Model):
     score = db.Column(db.Float)
     feedback = db.Column(db.Text)
     proctoring_flags = db.Column(db.Text) # JSON string of flags raised
+
+class ResumeData(db.Model):
+    id = db.Column(db.Integer, primary_key=True)
+    user_id = db.Column(db.Integer, db.ForeignKey('user.id'), unique=True)
+    content = db.Column(db.Text) # JSON string
+    original_text = db.Column(db.Text)
+    created_at = db.Column(db.DateTime, default=datetime.utcnow)
+
+    def __repr__(self):
+        return f'<ResumeData {self.user_id}>'

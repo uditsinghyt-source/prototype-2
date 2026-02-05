@@ -1,0 +1,10 @@
+flask
+flask-sqlalchemy
+flask-login
+flask-wtf
+email-validator
+google-generativeai
+opencv-python-headless
+mediapipe
+pypdf
+python-docx

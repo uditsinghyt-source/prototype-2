@@ -2,8 +2,10 @@ from flask import Blueprint, render_template, redirect, url_for, flash, request,
 from flask_login import login_required, current_user
 from werkzeug.utils import secure_filename
 from app.extensions import db
-from app.models import Profile
+from app.models import Profile, ResumeData
+from app.services import file_service, gemini_service
 import os
+import json
 
 main_bp = Blueprint('main', __name__, template_folder='../templates/main')
 
@@ -16,7 +18,13 @@ def index():
 @main_bp.route('/dashboard')
 @login_required
 def dashboard():
-    return render_template('dashboard.html', user=current_user)
+    resume_content = {}
+    if current_user.resume_data and current_user.resume_data.content:
+        try:
+            resume_content = json.loads(current_user.resume_data.content)
+        except:
+            pass
+    return render_template('dashboard.html', user=current_user, resume_content=resume_content)
 
 @main_bp.route('/upload_cv', methods=['POST'])
 @login_required
@@ -31,7 +39,12 @@ def upload_cv():
     if file:
         filename = secure_filename(file.filename)
         filename = f"{current_user.id}_{filename}"
-        file.save(os.path.join(current_app.config['UPLOAD_FOLDER'], filename))
+
+        if not os.path.exists(current_app.config['UPLOAD_FOLDER']):
+            os.makedirs(current_app.config['UPLOAD_FOLDER'])
+
+        filepath = os.path.join(current_app.config['UPLOAD_FOLDER'], filename)
+        file.save(filepath)
 
         if not current_user.profile:
             profile = Profile(user_id=current_user.id)
@@ -40,8 +53,36 @@ def upload_cv():
             profile = current_user.profile
 
         profile.cv_filename = filename
+
+        # Parse CV
+        try:
+            text = file_service.extract_text(filepath)
+            parsed_data = gemini_service.parse_cv_text(text)
+
+            if not current_user.resume_data:
+                resume_data = ResumeData(user_id=current_user.id)
+                db.session.add(resume_data)
+            else:
+                resume_data = current_user.resume_data
+
+            resume_data.original_text = text
+            resume_data.content = json.dumps(parsed_data)
+
+            # Auto-fill profile fields if empty
+            if not profile.linkedin_url and parsed_data.get('personal_info', {}).get('linkedin'):
+                 profile.linkedin_url = parsed_data['personal_info']['linkedin']
+
+            # Extract skills to profile languages field (as a comma separated string)
+            if not profile.languages and parsed_data.get('skills'):
+                 profile.languages = ", ".join(parsed_data['skills'])
+
+            flash('CV uploaded and parsed successfully!')
+        except Exception as e:
+            print(f"Error processing CV: {e}")
+            flash('CV uploaded but parsing failed.')
+
         db.session.commit()
-        flash('CV uploaded successfully!')
+
         return redirect(url_for('main.dashboard'))
 
 @main_bp.route('/profile_setup', methods=['GET', 'POST'])
