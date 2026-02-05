@@ -74,6 +74,54 @@ def evaluate_answer(question, answer, role):
         print(f"Error evaluating answer: {e}")
         return {"score": 0, "feedback": "Error evaluating answer."}
 
+def parse_cv_text(text):
+    """
+    Parses CV text using Gemini to extract structured data.
+    """
+    if not api_key:
+        # Mock response for testing
+        return {
+            "personal_info": {"name": "John Doe", "email": "john@example.com"},
+            "skills": ["Python", "Flask", "React"],
+            "work_experience": [{"title": "Software Engineer", "company": "Tech Corp", "duration": "2020-Present"}],
+            "education": [{"degree": "BSc CS", "institution": "University", "year": "2020"}],
+            "certifications": [],
+            "languages": ["English"]
+        }
+
+    try:
+        model = genai.GenerativeModel('gemini-pro')
+        prompt = f"""
+        Extract the following information from the resume text provided below.
+        Return the result as a raw JSON object with the following keys:
+        - personal_info (object with name, email, phone, linkedin)
+        - skills (list of strings)
+        - work_experience (list of objects with title, company, duration, description)
+        - education (list of objects with degree, institution, year)
+        - certifications (list of strings)
+        - languages (list of strings)
+
+        Resume Text:
+        {text}
+
+        Do not include any markdown formatting like ```json.
+        """
+        response = model.generate_content(prompt)
+        text_resp = response.text.strip()
+
+        if text_resp.startswith('```json'):
+            text_resp = text_resp[7:]
+        if text_resp.startswith('```'):
+            text_resp = text_resp[3:]
+        if text_resp.endswith('```'):
+            text_resp = text_resp[:-3]
+
+        data = json.loads(text_resp)
+        return data
+    except Exception as e:
+        print(f"Error parsing CV: {e}")
+        return {}
+
 def _get_mock_questions(role):
     return [
         f"Tell me about your experience as a {role}.",

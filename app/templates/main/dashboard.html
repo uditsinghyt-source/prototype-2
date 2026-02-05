@@ -13,6 +13,50 @@
         </form>
     </div>
 
+    {% if resume_content %}
+    <div class="card">
+        <h3><i class="fas fa-file-alt"></i> Parsed Resume Data</h3>
+
+        {% if resume_content.get('personal_info') %}
+        <div style="margin-bottom: 15px;">
+            <strong>{{ resume_content.personal_info.name }}</strong><br>
+            {{ resume_content.personal_info.email }} | {{ resume_content.personal_info.phone }}
+        </div>
+        {% endif %}
+
+        {% if resume_content.get('skills') %}
+        <h4>Skills</h4>
+        <div style="display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 15px;">
+            {% for skill in resume_content.get('skills', []) %}
+                <span style="background-color: #333; color: #bb86fc; padding: 5px 10px; border-radius: 15px; font-size: 0.9em; border: 1px solid #bb86fc;">{{ skill }}</span>
+            {% endfor %}
+        </div>
+        {% endif %}
+
+        {% if resume_content.get('work_experience') %}
+        <h4>Experience</h4>
+        {% for job in resume_content.get('work_experience', []) %}
+            <div style="margin-bottom: 10px; padding-bottom: 10px; border-bottom: 1px solid #333;">
+                <strong style="color: #fff;">{{ job.title }}</strong> at <span style="color: #bbb;">{{ job.company }}</span><br>
+                <small style="color: #888;">{{ job.duration }}</small>
+                {% if job.description %}
+                <p style="font-size: 0.9em; color: #aaa; margin-top: 5px;">{{ job.description }}</p>
+                {% endif %}
+            </div>
+        {% endfor %}
+        {% endif %}
+
+        {% if resume_content.get('education') %}
+        <h4>Education</h4>
+        {% for edu in resume_content.get('education', []) %}
+             <div style="margin-bottom: 5px;">
+                <strong>{{ edu.degree }}</strong> - {{ edu.institution }} ({{ edu.year }})
+            </div>
+        {% endfor %}
+        {% endif %}
+    </div>
+    {% endif %}
+
     <div class="card">
         <h3><i class="fas fa-search"></i> Search</h3>
         <input type="text" class="search-bar" placeholder="Search jobs, profiles, professions...">
