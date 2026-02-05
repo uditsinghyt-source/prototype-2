@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="auth-container">
+    <h2>Login to HireSense</h2>
+    <form class="auth-form" method="POST">
+        {{ form.hidden_tag() }}
+        {{ form.username(placeholder="Username", class="form-control") }}
+        {{ form.password(placeholder="Password", class="form-control") }}
+        {{ form.submit(class="btn-primary") }}
+    </form>
+    <p style="margin-top: 20px; font-size: 0.9em;">
+        <a href="{{ url_for('auth.forgot_password') }}" style="color: #b0b0b0;">Forgot Password?</a>
+    </p>
+    <p style="margin-top: 10px;">
+        Don't have an account? <a href="{{ url_for('auth.signup') }}" style="color: #bb86fc;">Sign up</a>
+    </p>
+</div>
+{% endblock %}

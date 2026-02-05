@@ -37,7 +37,7 @@ HireSense is an AI-powered platform for conducting automated mock interviews. It
 
 1. Run the Flask app:
    ```bash
-   python app.py
+   python run.py
    ```
 
 2. Open your browser and navigate to `http://127.0.0.1:5000`.

@@ -9,17 +9,17 @@
 </head>
 <body>
     <nav class="navbar">
-        <a href="{{ url_for('index') }}" class="brand">
+        <a href="{{ url_for('main.index') }}" class="brand">
             <i class="fas fa-brain" style="margin-right: 10px;"></i> HireSense
         </a>
         <div class="nav-right">
             {% if current_user.is_authenticated %}
                 <i class="fas fa-bell notification-icon"></i>
-                <img src="https://via.placeholder.com/40" alt="Profile" class="profile-pic" onclick="window.location.href='{{ url_for('profile_setup') }}'">
-                <a href="{{ url_for('logout') }}" style="color: #bb86fc; text-decoration: none; margin-left: 10px;">Logout</a>
+                <img src="https://via.placeholder.com/40" alt="Profile" class="profile-pic" onclick="window.location.href='{{ url_for('main.profile_setup') }}'">
+                <a href="{{ url_for('auth.logout') }}" style="color: #bb86fc; text-decoration: none; margin-left: 10px;">Logout</a>
             {% else %}
-                <a href="{{ url_for('login') }}" style="color: #bb86fc; text-decoration: none;">Login</a>
-                <a href="{{ url_for('signup') }}" style="color: #bb86fc; text-decoration: none; margin-left: 10px;">Sign Up</a>
+                <a href="{{ url_for('auth.login') }}" style="color: #bb86fc; text-decoration: none;">Login</a>
+                <a href="{{ url_for('auth.signup') }}" style="color: #bb86fc; text-decoration: none; margin-left: 10px;">Sign Up</a>
             {% endif %}
         </div>
     </nav>
@@ -27,11 +27,11 @@
     <div class="main-container">
         {% if current_user.is_authenticated %}
         <div class="sidebar">
-            <a href="{{ url_for('dashboard') }}"><i class="fas fa-home"></i> Dashboard</a>
+            <a href="{{ url_for('main.dashboard') }}"><i class="fas fa-home"></i> Dashboard</a>
             <a href="#"><i class="fas fa-search"></i> Search Jobs</a>
             <a href="#"><i class="fas fa-briefcase"></i> Job Requirements</a>
             <a href="#"><i class="fas fa-crown"></i> Subscription</a>
-            <a href="{{ url_for('profile_setup') }}"><i class="fas fa-user-cog"></i> Settings</a>
+            <a href="{{ url_for('main.profile_setup') }}"><i class="fas fa-user-cog"></i> Settings</a>
         </div>
         {% endif %}
 

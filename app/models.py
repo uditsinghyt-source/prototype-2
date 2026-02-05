@@ -1,8 +1,10 @@
-from flask_sqlalchemy import SQLAlchemy
+from app.extensions import db, login_manager
 from flask_login import UserMixin
 from datetime import datetime
 
-db = SQLAlchemy()
+@login_manager.user_loader
+def load_user(user_id):
+    return db.session.get(User, int(user_id))
 
 class User(UserMixin, db.Model):
     id = db.Column(db.Integer, primary_key=True)
